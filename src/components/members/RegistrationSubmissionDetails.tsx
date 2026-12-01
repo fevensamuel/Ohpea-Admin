@@ -1,4 +1,5 @@
 import React from 'react';
+import { membershipCategoryLabel } from '@/lib/membership';
 
 type RecordValue = Record<string, unknown>;
 
@@ -160,7 +161,7 @@ export function RegistrationSubmissionDetails({
             {groups.get(group)!.map(([key, value]) => (
               <div key={key} className="min-w-0">
                 <p className="mb-1 text-[10px] font-medium text-slate-500">{humanize(key)}</p>
-                <div className="text-xs font-semibold text-slate-800"><ValueView value={value} /></div>
+                <div className="text-xs font-semibold text-slate-800"><ValueView value={key.toLowerCase() === 'membershipcategory' ? membershipCategoryLabel(value) : value} /></div>
               </div>
             ))}
           </div>

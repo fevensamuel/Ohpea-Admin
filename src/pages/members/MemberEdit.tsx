@@ -306,12 +306,19 @@ export function MemberEdit() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block font-semibold text-slate-700 mb-1">Membership Category</label>
-              <input
-                type="text"
+              <select
                 value={member.membershipCategory || ''}
                 onChange={(e) => setMember({ ...member, membershipCategory: e.target.value })}
                 className="w-full px-3 py-2 rounded-lg border border-slate-200"
-              />
+              >
+                <option value="">Select membership category</option>
+                {member.membershipCategory && !['Professional', 'Entrepreneur', 'Corporate', 'Associate', 'Student'].includes(member.membershipCategory) && <option value={member.membershipCategory}>{member.membershipCategory} (existing)</option>}
+                <option value="Professional">Hospitality Professional</option>
+                <option value="Entrepreneur">Hospitality Entrepreneur / Business Owner</option>
+                <option value="Corporate">Corporate / Institutional Member</option>
+                <option value="Associate">Associate Member</option>
+                <option value="Student">Student Membership</option>
+              </select>
             </div>
             <div>
               <label className="block font-semibold text-slate-700 mb-1">Regional Cluster</label>

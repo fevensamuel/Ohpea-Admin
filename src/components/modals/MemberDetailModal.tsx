@@ -20,6 +20,7 @@ import {
 import { MembersApi } from '@/api/members';
 import type { MemberDetail, PaymentRecord } from '@/types/api';
 import { localized } from '@/lib/i18n';
+import { membershipCategoryLabel } from '@/lib/membership';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { DocumentViewerModal } from './DocumentViewerModal';
@@ -203,7 +204,7 @@ export function MemberDetailModal({
                   {safeStr(member?.memberNo) || 'Loading...'}
                   {m?.membershipCategory && (
                     <span className="ml-2 text-[#246b55] font-semibold">
-                      · {safeStr(m.membershipCategory)}
+                      · {membershipCategoryLabel(m.membershipCategory)}
                     </span>
                   )}
                 </p>

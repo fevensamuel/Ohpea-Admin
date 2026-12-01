@@ -3,6 +3,7 @@ import { useAuthContext } from '@/context/AuthContext';
 import { usePagination } from '@/hooks/usePagination';
 import { MembersApi } from '@/api/members';
 import { text } from '@/lib/normalize';
+import { membershipCategoryLabel } from '@/lib/membership';
 import type { MemberSummary, MemberDetail } from '@/types/api';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { Pagination } from '@/components/common/Pagination';
@@ -265,7 +266,7 @@ export function PendingRegistrations() {
                       </p>
                       <p className="text-xs text-slate-600 mt-1">
                         <span className="font-semibold">Membership Category:</span>{' '}
-                        {text(selectedMember.membershipCategory) || '—'}
+                        {membershipCategoryLabel(selectedMember.membershipCategory) || '—'}
                       </p>
                     </div>
                   </div>

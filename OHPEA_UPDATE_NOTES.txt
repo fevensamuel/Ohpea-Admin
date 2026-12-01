@@ -1,0 +1,10 @@
+OHPEA Admin Portal - Update Notes
+
+Changes:
+- Program pillar title/description editors include EN, OM, AM required fields and optional AR/FR fields.
+- Announcement title/full description editors include EN, OM, AM required fields and optional AR/FR fields; summary remains optional.
+- Objective title/description editors include EN, OM, AM required fields and optional AR/FR fields.
+- Objective classification guidance now explains where General, Official, Main and Specific entries appear on the public About page.
+
+Deploy this admin build alongside the updated API and website.
+A full production build was not completed in this environment.

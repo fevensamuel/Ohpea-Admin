@@ -25,8 +25,8 @@ export function Programs() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingProgram, setEditingProgram] = useState<ProgramItem | null>(null);
   const [code, setCode] = useState('');
-  const [title, setTitle] = useState({ en: '', om: '', am: '' });
-  const [description, setDescription] = useState({ en: '', om: '', am: '' });
+  const [title, setTitle] = useState({ en: '', om: '', am: '', ar: '', fr: '' });
+  const [description, setDescription] = useState({ en: '', om: '', am: '', ar: '', fr: '' });
   const [active, setActive] = useState(true);
   const [saving, setSaving] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -78,8 +78,8 @@ export function Programs() {
   const handleOpenCreate = () => {
     setEditingProgram(null);
     setCode('PRG');
-    setTitle({ en: '', om: '', am: '' });
-    setDescription({ en: '', om: '', am: '' });
+    setTitle({ en: '', om: '', am: '', ar: '', fr: '' });
+    setDescription({ en: '', om: '', am: '', ar: '', fr: '' });
     setActive(true);
     setModalOpen(true);
   };
@@ -91,11 +91,15 @@ export function Programs() {
       en: text(p.title?.en) || text(p.title),
       om: text(p.title?.om),
       am: text(p.title?.am),
+      ar: text(p.title?.ar),
+      fr: text(p.title?.fr),
     });
     setDescription({
       en: text(p.description?.en) || text(p.description),
       om: text(p.description?.om),
       am: text(p.description?.am),
+      ar: text(p.description?.ar),
+      fr: text(p.description?.fr),
     });
     setActive(p.active);
     setModalOpen(true);
@@ -104,8 +108,9 @@ export function Programs() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setFieldErrors({});
-    if (!title.en.trim()) {
-      toast.error('English title is required');
+    const missing = (['en','om','am'] as const).filter((lang) => !title[lang]?.trim() || !description[lang]?.trim());
+    if (missing.length) {
+      toast.error(`Title and description are required in: ${missing.map((x) => x.toUpperCase()).join(', ')}`);
       return;
     }
     try {
@@ -305,6 +310,7 @@ export function Programs() {
                 onChange={setDescription}
                 multiline={true}
                 rows={3}
+                required={true}
               />
 
               <label className="flex items-center gap-2 cursor-pointer pt-1">

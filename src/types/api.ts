@@ -70,6 +70,8 @@ export interface LocalizedString {
   en: string;
   om: string;
   am: string;
+  ar?: string;
+  fr?: string;
 }
 
 export interface MemberDocument {

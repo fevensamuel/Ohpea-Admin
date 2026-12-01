@@ -20,9 +20,9 @@ export function AnnouncementEdit() {
   // Form fields
   const [type, setType] = useState<AnnouncementType>('news');
   const [status, setStatus] = useState<AnnouncementStatus>('draft');
-  const [title, setTitle] = useState<LocalizedString>({ en: '', om: '', am: '' });
-  const [summary, setSummary] = useState<LocalizedString>({ en: '', om: '', am: '' });
-  const [body, setBody] = useState<LocalizedString>({ en: '', om: '', am: '' });
+  const [title, setTitle] = useState<LocalizedString>({ en: '', om: '', am: '', ar: '', fr: '' });
+  const [summary, setSummary] = useState<LocalizedString>({ en: '', om: '', am: '', ar: '', fr: '' });
+  const [body, setBody] = useState<LocalizedString>({ en: '', om: '', am: '', ar: '', fr: '' });
   const [organization, setOrganization] = useState('');
   const [location, setLocation] = useState('');
   const [deadline, setDeadline] = useState('');
@@ -37,9 +37,9 @@ export function AnnouncementEdit() {
         const item = await AnnouncementsApi.get(id);
         setType(item.type);
         setStatus(item.status);
-        setTitle(item.title || { en: '', om: '', am: '' });
-        setSummary(item.summary || { en: '', om: '', am: '' });
-        setBody(item.body || { en: '', om: '', am: '' });
+        setTitle(item.title || { en: '', om: '', am: '', ar: '', fr: '' });
+        setSummary(item.summary || { en: '', om: '', am: '', ar: '', fr: '' });
+        setBody(item.body || { en: '', om: '', am: '', ar: '', fr: '' });
         setOrganization(item.organization || '');
         setLocation(item.location || '');
         setDeadline(item.deadline ? item.deadline.slice(0, 16) : '');
@@ -55,8 +55,9 @@ export function AnnouncementEdit() {
   }, [id, isEditing, navigate, toast]);
 
   const handleSubmit = async (targetStatus?: AnnouncementStatus) => {
-    if (!title.en.trim()) {
-      toast.error('English title is required');
+    const missing = (['en','om','am'] as const).filter((lang) => !title[lang]?.trim() || !body[lang]?.trim());
+    if (missing.length) {
+      toast.error(`Title and full description are required in: ${missing.map((x) => x.toUpperCase()).join(', ')}`);
       return;
     }
 

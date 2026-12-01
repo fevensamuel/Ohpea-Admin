@@ -9,15 +9,13 @@ interface LocalizedFieldsProps {
   multiline?: boolean;
   rows?: number;
   placeholder?: {
-    en?: string;
-    om?: string;
-    am?: string;
+    en?: string; om?: string; am?: string; ar?: string; fr?: string;
   };
   error?: string;
   required?: boolean;
 }
 
-type LangTab = 'en' | 'om' | 'am';
+type LangTab = 'en' | 'om' | 'am' | 'ar' | 'fr';
 
 export function LocalizedFields({
   label,
@@ -32,10 +30,12 @@ export function LocalizedFields({
   const [activeTab, setActiveTab] = useState<LangTab>('en');
 
   // Enforce strictly 3 tabs EN | OM | AM when multilingualContent is false
-  const availableTabs: { id: LangTab; label: string; sub: string }[] = [
-    { id: 'en', label: 'English', sub: 'EN' },
-    { id: 'om', label: 'Afaan Oromoo', sub: 'OM' },
-    { id: 'am', label: 'Amharic', sub: 'AM' },
+  const availableTabs: { id: LangTab; label: string; sub: string; required: boolean }[] = [
+    { id: 'en', label: 'English', sub: 'EN', required: true },
+    { id: 'om', label: 'Afaan Oromoo', sub: 'OM', required: true },
+    { id: 'am', label: 'Amharic', sub: 'AM', required: true },
+    { id: 'ar', label: 'Arabic (optional)', sub: 'AR', required: false },
+    { id: 'fr', label: 'French (optional)', sub: 'FR', required: false },
   ];
 
   const handleTextChange = (lang: LangTab, text: string) => {
@@ -69,7 +69,7 @@ export function LocalizedFields({
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
-                <span>{tab.sub}</span>
+                <span>{tab.sub}{tab.required ? ' *' : ''}</span>
                 {hasContent && (
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
@@ -89,7 +89,7 @@ export function LocalizedFields({
             rows={rows}
             value={currentValue}
             onChange={(e) => handleTextChange(activeTab, e.target.value)}
-            placeholder={placeholder?.[activeTab] || `Enter ${label} in ${activeTab.toUpperCase()}`}
+            placeholder={placeholder?.[activeTab] || `Enter ${label} in ${activeTab.toUpperCase()}${activeTab === 'ar' || activeTab === 'fr' ? ' (optional)' : ''}`}
             className={`w-full px-3 py-2 text-xs rounded-lg border bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#103f34]/20 focus:border-[#103f34] transition-all resize-y ${
               error ? 'border-red-400' : 'border-slate-200'
             }`}
@@ -99,7 +99,7 @@ export function LocalizedFields({
             type="text"
             value={currentValue}
             onChange={(e) => handleTextChange(activeTab, e.target.value)}
-            placeholder={placeholder?.[activeTab] || `Enter ${label} in ${activeTab.toUpperCase()}`}
+            placeholder={placeholder?.[activeTab] || `Enter ${label} in ${activeTab.toUpperCase()}${activeTab === 'ar' || activeTab === 'fr' ? ' (optional)' : ''}`}
             className={`w-full px-3 py-2 text-xs rounded-lg border bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#103f34]/20 focus:border-[#103f34] transition-all ${
               error ? 'border-red-400' : 'border-slate-200'
             }`}

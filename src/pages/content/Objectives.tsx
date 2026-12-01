@@ -17,8 +17,8 @@ export function Objectives() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<ObjectiveItem | null>(null);
   const [category, setCategory] = useState<'General' | 'Official' | 'Main' | 'Specific'>('General');
-  const [title, setTitle] = useState({ en: '', om: '', am: '' });
-  const [description, setDescription] = useState({ en: '', om: '', am: '' });
+  const [title, setTitle] = useState({ en: '', om: '', am: '', ar: '', fr: '' });
+  const [description, setDescription] = useState({ en: '', om: '', am: '', ar: '', fr: '' });
   const [saving, setSaving] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [deletingItem, setDeletingItem] = useState<ObjectiveItem | null>(null);
@@ -42,8 +42,8 @@ export function Objectives() {
   const openCreate = () => {
     setEditingItem(null);
     setCategory('General');
-    setTitle({ en: '', om: '', am: '' });
-    setDescription({ en: '', om: '', am: '' });
+    setTitle({ en: '', om: '', am: '', ar: '', fr: '' });
+    setDescription({ en: '', om: '', am: '', ar: '', fr: '' });
     setModalOpen(true);
   };
 
@@ -55,12 +55,16 @@ export function Objectives() {
       en: typeof t === 'string' ? t : text(t?.en) || text(t),
       om: typeof t === 'object' ? text(t?.om) : '',
       am: typeof t === 'object' ? text(t?.am) : '',
+      ar: typeof t === 'object' ? text(t?.ar) : '',
+      fr: typeof t === 'object' ? text(t?.fr) : '',
     });
     const d: any = obj.description;
     setDescription({
       en: typeof d === 'string' ? d : text(d?.en),
       om: typeof d === 'object' ? text(d?.om) : '',
       am: typeof d === 'object' ? text(d?.am) : '',
+      ar: typeof d === 'object' ? text(d?.ar) : '',
+      fr: typeof d === 'object' ? text(d?.fr) : '',
     });
     setModalOpen(true);
   };
@@ -68,8 +72,9 @@ export function Objectives() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setFieldErrors({});
-    if (!title.en.trim()) {
-      toast.error('English objective title is required');
+    const missing = (['en','om','am'] as const).filter((lang) => !title[lang]?.trim() || !description[lang]?.trim());
+    if (missing.length) {
+      toast.error(`Objective title and description are required in: ${missing.map((x) => x.toUpperCase()).join(', ')}`);
       return;
     }
     try {
@@ -247,6 +252,12 @@ export function Objectives() {
                   <option value="Main">Main Association Objective</option>
                   <option value="Specific">Specific Operational Objective</option>
                 </select>
+                <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+                  {category === 'General' && 'Shown as the main overall-purpose statement in the Objectives section of the public About page.'}
+                  {category === 'Official' && 'Shown in the Statutory Mandate list on the public About page. Use for formal duties and responsibilities.'}
+                  {category === 'Main' && 'Shown in the Main Association Objectives section on the public About page. Use for the association’s central strategic objectives.'}
+                  {category === 'Specific' && 'Shown in the expandable How We Deliver list on the public About page. Use for individual operational actions.'}
+                </p>
                 {fieldErrors.category && <p className="text-2xs text-red-600 mt-1">{fieldErrors.category}</p>}
               </div>
 
@@ -266,12 +277,12 @@ export function Objectives() {
 
               <div>
                 <LocalizedFields
-                  label="Description (optional, shown on the public About page)"
+                  label="Description (shown on the public About page)"
                   value={description}
                   onChange={setDescription}
                   multiline={true}
                   rows={3}
-                  required={false}
+                  required={true}
                 />
               </div>
 

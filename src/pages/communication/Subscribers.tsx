@@ -73,7 +73,7 @@ export function Subscribers() {
 
         <ExportButton
           onExport={handleExport}
-          filename="OPHEA-Subscribers.csv"
+          filename="OHPEA-Subscribers.csv"
           label="Export Subscriber CSV"
         />
       </div>

@@ -30,7 +30,7 @@ import {
 const TOKEN_KEY = 'ophea_admin_token';
 const DEFAULT_API_URL = 'http://localhost:3000/api';
 
-class OpheaAdminApiClient {
+class OhpeaAdminApiClient {
   private baseUrl: string;
   private token: string | null = null;
   private onAuthErrorCallbacks: (() => void)[] = [];
@@ -723,4 +723,4 @@ class OpheaAdminApiClient {
   }
 }
 
-export const adminApi = new OpheaAdminApiClient();
+export const adminApi = new OhpeaAdminApiClient();

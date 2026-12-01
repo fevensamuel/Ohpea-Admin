@@ -1,6 +1,6 @@
-# OPHEA Admin Portal (v2) — Internal Management System
+# OHPEA Admin Portal (v2) — Internal Management System
 
-Internal administrative portal for staff and officers of the **Oromia Hospitality & Tourism Professionals Association (OPHEA)** / **Waldaa Ogeessota Tuuriizimii fi Hoteelaa Oromiyaa**.
+Internal administrative portal for staff and officers of the **Oromia Hospitality & Tourism Professionals Association (OHPEA)** / **Waldaa Ogeessota Tuuriizimii fi Hoteelaa Oromiyaa**.
 
 ---
 

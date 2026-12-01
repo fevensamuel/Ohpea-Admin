@@ -1,5 +1,5 @@
 /**
- * Core API types and DTOs for OPHEA Admin Portal.
+ * Core API types and DTOs for OHPEA Admin Portal.
  */
 
 export interface ApiEnvelope<T = unknown> {

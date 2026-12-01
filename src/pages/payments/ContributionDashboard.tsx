@@ -219,7 +219,7 @@ export function ContributionDashboard() {
               </div>
               <ExportButton
                 onExport={() => PaymentsApi.export({ status: 'unpaid' })}
-                filename="OPHEA-Unpaid-Members.csv"
+                filename="OHPEA-Unpaid-Members.csv"
                 label="Export Unpaid List"
               />
             </div>

@@ -210,12 +210,12 @@ export function MemberList() {
           {hasPermission('members.edit') && <button type="button" onClick={() => navigate('/members/import')} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Bulk Import</button>}
           <ExportButton
             onExport={() => MembersApi.export({ ...params, format: 'xlsx' })}
-            filename={`OPHEA-Members-${new Date().toISOString().slice(0, 10)}.xlsx`}
+            filename={`OHPEA-Members-${new Date().toISOString().slice(0, 10)}.xlsx`}
             label="Export Excel"
           />
           <ExportButton
             onExport={() => MembersApi.export({ ...params, format: 'pdf' })}
-            filename={`OPHEA-Members-${new Date().toISOString().slice(0, 10)}.pdf`}
+            filename={`OHPEA-Members-${new Date().toISOString().slice(0, 10)}.pdf`}
             label="Export PDF"
           />
         </div>
@@ -230,7 +230,7 @@ export function MemberList() {
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search by name, member ID (OPHEA-...), phone, or email..."
+              placeholder="Search by name, member ID (OHPEA-...), phone, or email..."
               className="w-full pl-9 pr-8 py-2 text-xs rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#103f34]/20 focus:border-[#103f34] transition-all"
             />
             {searchInput && (
@@ -370,7 +370,7 @@ export function MemberList() {
                     const url = URL.createObjectURL(blob);
                     const link = document.createElement('a');
                     link.href = url;
-                    link.download = `OPHEA-Selected-Members-${new Date().toISOString().slice(0, 10)}.xlsx`;
+                    link.download = `OHPEA-Selected-Members-${new Date().toISOString().slice(0, 10)}.xlsx`;
                     document.body.appendChild(link);
                     link.click();
                     link.remove();

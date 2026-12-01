@@ -16,7 +16,7 @@ export function MemberImport() {
     try {
       const blob = await MembersApi.downloadImportTemplate();
       const url = URL.createObjectURL(blob); const a = document.createElement('a');
-      a.href = url; a.download = 'OPHEA-Member-Import-Template.xlsx'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      a.href = url; a.download = 'OHPEA-Member-Import-Template.xlsx'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
     } catch { toast.error('Could not download the import template'); }
   };
   const submit = async () => {
